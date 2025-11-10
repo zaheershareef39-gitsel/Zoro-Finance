@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinEdge+ | Smart Advisor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>FinEdge+</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="calculator.html" class="nav-link">Calculator</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+                <a href="compare.html" class="nav-link">Compare</a>
+                <a href="investments.html" class="nav-link">Investments</a>
+                <a href="advisor.html" class="nav-link active">Smart Advisor</a>
+                <a href="privacy.html" class="nav-link">Privacy</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </div>
+            <div class="nav-actions">
+                <button id="logout-btn" class="logout-btn">Logout</button>
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="dashboard-header">
+            <h1>Smart Advisor</h1>
+            <p>Get personalized financial advice based on your income, profession, and expenses. Let's build your roadmap to <span class="highlight">financial freedom!</span></p>
+        </div>
+
+        <div class="advisor-grid">
+            <!-- LEFT INPUT -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>💡 Enter Your Details</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="currency">Currency</label>
+                        <select id="currency">
+                            <option value="INR">₹ — INR</option>
+                            <option value="USD">$ — USD</option>
+                            <option value="EUR">€ — EUR</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="income">Monthly Income</label>
+                        <input id="income" type="number" placeholder="Enter amount (e.g. 50000)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profession">Profession</label>
+                        <select id="profession">
+                            <option>Student</option>
+                            <option>IT Professional</option>
+                            <option>Teacher</option>
+                            <option>Business Owner</option>
+                            <option>Freelancer</option>
+                            <option>Retired</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dependents">Family Members / Dependents</label>
+                        <input id="dependents" type="number" min="0" value="0">
+                    </div>
+
+                    <h4 style="margin: 1.5rem 0 1rem 0; color: var(--primary-color);">Monthly Expenses</h4>
+                    
+                    <div id="expensesList" class="expenses-grid">
+                        <div class="form-group">
+                            <label for="food-expense">Food</label>
+                            <input id="food-expense" class="expense" data-type="need" data-key="Food" type="number" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="rent-expense">Rent</label>
+                            <input id="rent-expense" class="expense" data-type="need" data-key="Rent" type="number" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="transport-expense">Transport</label>
+                            <input id="transport-expense" class="expense" data-type="need" data-key="Transport" type="number" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="shopping-expense">Shopping / Entertainment</label>
+                            <input id="shopping-expense" class="expense" data-type="want" data-key="Shopping" type="number" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="education-expense">Education</label>
+                            <input id="education-expense" class="expense" data-type="need" data-key="Education" type="number" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="other-expense">Other</label>
+                            <input id="other-expense" class="expense" data-type="want" data-key="Other" type="number" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn-primary" id="generateBtn">Generate My Savings Plan</button>
+                        <button class="btn-secondary" id="resetBtn">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT OUTPUT -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>📊 Results & Insights</h3>
+                </div>
+                <div class="card-body">
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <div class="result-label">Recommended Savings / Month</div>
+                            <div class="result-value" id="recommendedSavings">—</div>
+                            <div class="result-note" id="savingsNote">Fill in details to begin</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-label">Savings Ratio</div>
+                            <div class="result-value" id="ratioText">50% needs / 30% wants / 20% savings</div>
+                        </div>
+                        <div class="result-card chart-card">
+                            <div class="result-label">Suggested Investment Split</div>
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                        <div class="result-card chart-card">
+                            <div class="result-label">1-Year Profit Projection</div>
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 Personalized Tip:</strong>
+                        <div id="personalTip">Save every Month 10000. </div>
+                    </div>
+                    <div class="tip-box motivational">
+                        <strong>🚀 Motivational Message:</strong>
+                        <div id="motivational">Track your expenses today, secure your freedom tomorrow.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Help Button -->
+    <button id="help-btn" class="help-btn">?</button>
+
+    <script src="script.js"></script>
+    <script>
+        // Smart Advisor JavaScript
+        const rois = {
+            Gold: 0.07,
+            Crypto: 0.30,
+            MutualFunds: 0.11,
+            FixedDeposits: 0.065,
+            Stocks: 0.10,
+            RealEstate: 0.09
+        };
+
+        const professionRisk = {
+            'Student': 'medium',
+            'IT Professional': 'high',
+            'Teacher': 'low',
+            'Business Owner': 'high',
+            'Freelancer': 'medium',
+            'Retired': 'low'
+        };
+
+        const defaultSplit = {
+            low: { Gold: 30, FixedDeposits: 30, MutualFunds: 25, Stocks: 10, Crypto: 0, RealEstate: 5 },
+            medium: { Gold: 20, FixedDeposits: 15, MutualFunds: 35, Stocks: 20, Crypto: 5, RealEstate: 5 },
+            high: { Gold: 5, FixedDeposits: 5, MutualFunds: 25, Stocks: 35, Crypto: 20, RealEstate: 10 }
+        };
+
+        let pieChart, barChart;
+
+        function currencySymbol(c) {
+            return c === 'INR' ? '₹' : c === 'USD' ? '$' : '€';
+        }
+
+        function readInputs() {
+            const income = Number(document.getElementById('income').value) || 0;
+            const currency = document.getElementById('currency').value;
+            const profession = document.getElementById('profession').value;
+            const dependents = Number(document.getElementById('dependents').value) || 0;
+            const expenses = {};
+            
+            document.querySelectorAll('.expense').forEach(e => {
+                expenses[e.dataset.key] = Number(e.value) || 0;
+                expenses[e.dataset.key + '_type'] = e.dataset.type;
+            });
+            
+            return { income, currency, profession, dependents, expenses };
+        }
+
+        function classify(exp) {
+            let n = 0, w = 0;
+            Object.keys(exp).forEach(k => {
+                if (k.endsWith('_type')) return;
+                exp[k + '_type'] === 'need' ? n += exp[k] : w += exp[k];
+            });
+            return { needs: n, wants: w };
+        }
+
+        function ratio(pro, dep) {
+            const risk = professionRisk[pro] || 'medium';
+            let s = 20;
+            if (risk === 'low') s = 25;
+            if (risk === 'high') s = 15;
+            const d = Math.min(8, dep * 1);
+            s = Math.max(5, s - d);
+            const needs = Math.min(80, Math.max(35, 50 + (20 - s)));
+            return { needsPerc: needs, wantsPerc: 100 - needs - s, savingsPerc: s };
+        }
+
+        function split(pro) {
+            return defaultSplit[professionRisk[pro] || 'medium'];
+        }
+
+        function proj(a) {
+            const d = {};
+            for (let k in rois) d[k] = a * (1 + rois[k]);
+            return d;
+        }
+
+        function fmt(v, c) {
+            return currencySymbol(c) + Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 });
+        }
+
+        document.getElementById('generateBtn').onclick = () => {
+            const { income, currency, profession, dependents, expenses } = readInputs();
+            const { needs, wants } = classify(expenses);
+            const total = needs + wants;
+            const rec = Math.max(0, income - total);
+            const r = ratio(profession, dependents);
+            
+            document.getElementById('ratioText').innerText = `${r.needsPerc}% needs / ${r.wantsPerc}% wants / ${r.savingsPerc}% savings`;
+            document.getElementById('recommendedSavings').innerText = fmt(rec, currency);
+            document.getElementById('savingsNote').innerText = rec > 0 ? 
+                `That's ${Math.round((rec / income) * 100)}% of your income.` : 
+                'Expenses exceed income. Try to adjust!';
+
+            // Pie Chart
+            const s = split(profession);
+            const labels = Object.keys(s);
+            const vals = labels.map(k => s[k]);
+            
+            if (pieChart) pieChart.destroy();
+            pieChart = new Chart(document.getElementById('pieChart'), {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: vals,
+                        backgroundColor: ['#6c63ff', '#4a44c9', '#8a84ff', '#a5a1ff', '#c1beff', '#36c']
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: getComputedStyle(document.documentElement).getPropertyValue('--text-color')
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Bar Chart
+            if (barChart) barChart.destroy();
+            const p = proj(10000);
+            barChart = new Chart(document.getElementById('barChart'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(p),
+                    datasets: [{
+                        data: Object.values(p),
+                        backgroundColor: '#6c63ff'
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                color: getComputedStyle(document.documentElement).getPropertyValue('--text-color')
+                            },
+                            beginAtZero: true
+                        },
+                        x: {
+                            ticks: {
+                                color: getComputedStyle(document.documentElement).getPropertyValue('--text-color')
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Personalized Tip
+            let tip = 'Great job staying consistent!';
+            if (rec <= 0) {
+                tip = 'Try reducing entertainment by 10% to balance budget.';
+            } else {
+                let maxK = null, maxV = 0;
+                for (let k in expenses) {
+                    if (k.endsWith('_type')) continue;
+                    if (expenses[k + '_type'] === 'want' && expenses[k] > maxV) {
+                        maxV = expenses[k];
+                        maxK = k;
+                    }
+                }
+                if (maxK) {
+                    tip = `Cut down ${maxK} by ${currencySymbol(currency)}${Math.round(maxV * 0.1)} to boost savings by ${Math.round((maxV * 0.1 / rec) * 100)}%.`;
+                }
+            }
+            document.getElementById('personalTip').innerText = tip;
+            
+            // Motivational Message
+            document.getElementById('motivational').innerText = rec > 0 ? 
+                `You're on track! Save ${fmt(rec, currency)} monthly!` : 
+                'Small changes make a big impact—start now!';
+        };
+
+        document.getElementById('resetBtn').onclick = () => {
+            document.getElementById('income').value = '';
+            document.getElementById('dependents').value = 0;
+            document.querySelectorAll('.expense').forEach(e => e.value = '');
+            document.getElementById('recommendedSavings').innerText = '—';
+            document.getElementById('savingsNote').innerText = 'Fill in details to begin';
+            document.getElementById('ratioText').innerText = '50% needs / 30% wants / 20% savings';
+            document.getElementById('personalTip').innerText = '—';
+            document.getElementById('motivational').innerText = '—';
+            
+            if (pieChart) {
+                pieChart.destroy();
+                pieChart = null;
+            }
+            if (barChart) {
+                barChart.destroy();
+                barChart = null;
+            }
+        };
+    </script>
+</body>
+</html>

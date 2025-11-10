@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinEdge+ | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>FinEdge+</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Dashboard</a>
+                <a href="calculator.html" class="nav-link">Calculator</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+                <a href="compare.html" class="nav-link">Compare</a>
+                <a href="investments.html" class="nav-link">Investments</a>
+                 <a href="privacy.html" class="nav-link">Privacy</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+                <a href="advisor.html" class="nav-link">Smart Advisor</a>
+                <button id="logout-btn" class="logout-btn" style="display: none;">Logout</button>
+            </div>
+            
+
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="dashboard-header">
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's your financial overview.</p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card income-card">
+                <div class="card-icon">
+                    <span>💰</span>
+                </div>
+                <div class="card-content">
+                    <h3>Income</h3>
+                    <p id="income-value">$0.00</p>
+                </div>
+            </div>
+            <div class="card expense-card">
+                <div class="card-icon">
+                    <span>💸</span>
+                </div>
+                <div class="card-content">
+                    <h3>Expense</h3>
+                    <p id="expense-value">$0.00</p>
+                </div>
+            </div>
+            <div class="card balance-card">
+                <div class="card-icon">
+                    <span>📊</span>
+                </div>
+                <div class="card-content">
+                    <h3>Balance</h3>
+                    <p id="balance-value">$0.00</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart and Recent Transactions -->
+        <div class="dashboard-content">
+            <div class="chart-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Monthly Summary</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="transactions-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Transactions</h3>
+                        <a href="calculator.html" class="btn-primary">Add New</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="transactions-list" class="transactions-list">
+                            <p class="empty-state">No transactions yet. Add your first transaction!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h3>Quick Actions</h3>
+            <div class="action-buttons">
+                <a href="calculator.html" class="action-btn">
+                    <span>🧮</span>
+                    <p>Calculator</p>
+                </a>
+                <a href="analytics.html" class="action-btn">
+                    <span>📊</span>
+                    <p>Analytics</p>
+                </a>
+                <a href="settings.html" class="action-btn">
+                    <span>⚙️</span>
+                    <p>Settings</p>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+    // Check if user is logged in, if not redirect to login
+    if (localStorage.getItem('isLoggedIn') !== 'true') {
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

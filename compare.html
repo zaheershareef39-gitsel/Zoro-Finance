@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinEdge+ | Compare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>FinEdge+</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="calculator.html" class="nav-link">Calculator</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+                <a href="compare.html" class="nav-link active">Compare</a>
+                <a href="investments.html" class="nav-link">Investments</a>
+                 <a href="privacy.html" class="nav-link">Privacy</a>
+                 <a href="advisor.html" class="nav-link">Smart Advisor</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+                <button id="logout-btn" class="logout-btn" style="display: none;">Logout</button>
+            </div>
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="dashboard-header">
+            <h1>Price Comparison</h1>
+            <p>Compare two items to find the better deal and calculate your savings.</p>
+        </div>
+
+        <div class="compare-container">
+            <div class="card compare-card">
+                <div class="card-header">
+                    <h3>Item 1</h3>
+                </div>
+                <div class="card-body">
+                    <div class="compare-input">
+                        <label for="item1-name">Item Name</label>
+                        <input type="text" id="item1-name" placeholder="e.g., Brand A Laptop">
+                    </div>
+                    <div class="compare-input">
+                        <label for="item1-price">Price ($)</label>
+                        <input type="number" id="item1-price" placeholder="0.00" step="0.01">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card compare-card">
+                <div class="card-header">
+                    <h3>Item 2</h3>
+                </div>
+                <div class="card-body">
+                    <div class="compare-input">
+                        <label for="item2-name">Item Name</label>
+                        <input type="text" id="item2-name" placeholder="e.g., Brand B Laptop">
+                    </div>
+                    <div class="compare-input">
+                        <label for="item2-price">Price ($)</label>
+                        <input type="number" id="item2-price" placeholder="0.00" step="0.01">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body" style="text-align: center;">
+                <button id="compare-button" class="btn-primary">Compare Prices</button>
+            </div>
+        </div>
+
+        <div id="compare-result" class="compare-result">
+            <p>Enter item details and click "Compare Prices" to see results</p>
+        </div>
+
+        <div class="quick-actions" style="margin-top: 2rem;">
+            <h3>More Tools</h3>
+            <div class="action-buttons">
+                <a href="calculator.html" class="action-btn">
+                    <span>🧮</span>
+                    <p>Calculator</p>
+                </a>
+                <a href="analytics.html" class="action-btn">
+                    <span>📊</span>
+                    <p>Analytics</p>
+                </a>
+                <a href="investments.html" class="action-btn">
+                    <span>📈</span>
+                    <p>Investments</p>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

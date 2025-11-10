@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinEdge+ | Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Join FinEdge+ and start managing your finances today.</p>
+            </div>
+
+            <form id="signup-form" class="auth-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="password-strength"></div>
+                        </div>
+                        <span id="password-text">Password strength</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="agree-terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary auth-btn">Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html" class="auth-link">Sign in here</a></p>
+            </div>
+
+            <div class="auth-divider">
+                <span>Or sign up with</span>
+            </div>
+
+            <div class="social-auth">
+                <button class="social-btn google-btn">
+                    <span>🔍</span>
+                    Google
+                </button>
+                <button class="social-btn apple-btn">
+                    <span>🍎</span>
+                    Apple
+                </button>
+            </div>
+        </div>
+
+        <div class="auth-welcome">
+            <div class="welcome-content">
+                <h2>Start Your Financial Journey</h2>
+                <p>Join thousands of users who are already managing their finances smarter with FinEdge+.</p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <span>📈</span>
+                        <div>
+                            <h4>Investment Tracking</h4>
+                            <p>Monitor your portfolio performance</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span>🧮</span>
+                        <div>
+                            <h4>Smart Calculator</h4>
+                            <p>Calculate and plan your finances</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span>⚡</span>
+                        <div>
+                            <h4>Real-time Updates</h4>
+                            <p>Always stay updated with your finances</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

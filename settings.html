@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinEdge+ | Settings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>FinEdge+</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="calculator.html" class="nav-link">Calculator</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+                <a href="compare.html" class="nav-link">Compare</a>
+                <a href="investments.html" class="nav-link">Investments</a>
+                 <a href="privacy.html" class="nav-link">Privacy</a>
+                 <a href="advisor.html" class="nav-link">Smart Advisor</a>
+                <a href="settings.html" class="nav-link active">Settings</a>
+                <button id="logout-btn" class="logout-btn" style="display: none;">Logout</button>
+            </div>
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="dashboard-header">
+            <h1>Settings</h1>
+            <p>Customize your FinEdge+ experience.</p>
+        </div>
+
+        <!-- Appearance Settings -->
+        <div class="card settings-section">
+            <div class="card-header">
+                <h3>Appearance</h3>
+            </div>
+            <div class="card-body">
+                <div class="settings-option">
+                    <div>
+                        <h4>Dark Mode</h4>
+                        <p>Switch between light and dark themes</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="dark-mode-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Settings -->
+        <div class="card settings-section">
+            <div class="card-header">
+                <h3>Account</h3>
+            </div>
+            <div class="card-body">
+                <div class="settings-option">
+                    <div>
+                        <h4>Email Notifications</h4>
+                        <p>Receive updates about your finances</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-option">
+                    <div>
+                        <h4>Budget Alerts</h4>
+                        <p>Get notified when you're close to budget limits</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-option">
+                    <div>
+                        <h4>Currency</h4>
+                        <p>Set your preferred currency</p>
+                    </div>
+                    <select>
+                        <option>USD ($)</option>
+                        <option>EUR (€)</option>
+                        <option>GBP (£)</option>
+                        <option>JPY (¥)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="card settings-section">
+            <div class="card-header">
+                <h3>Data Management</h3>
+            </div>
+            <div class="card-body">
+                <div class="settings-option">
+                    <div>
+                        <h4>Export Data</h4>
+                        <p>Download your financial data as CSV</p>
+                    </div>
+                    <button class="btn-secondary">Export</button>
+                </div>
+                <div class="settings-option">
+                    <div>
+                        <h4>Import Data</h4>
+                        <p>Upload financial data from other apps</p>
+                    </div>
+                    <button class="btn-secondary">Import</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="danger-zone">
+            <h3>Danger Zone</h3>
+            <p>These actions are irreversible. Proceed with caution.</p>
+            <button id="reset-data" class="btn-primary" style="background: var(--danger-color);">Reset All Data</button>
+        </div>
+
+        <!-- About -->
+        <div class="card settings-section">
+            <div class="card-header">
+                <h3>About FinEdge+</h3>
+            </div>
+            <div class="card-body">
+                <p>FinEdge+ is a modern expense tracker designed to help you manage your finances effectively.</p>
+                <p style="margin-top: 1rem;"><strong>Version:</strong> 1.0.0</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

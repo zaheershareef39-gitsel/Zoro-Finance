@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinEdge+ | Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>FinEdge+</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="calculator.html" class="nav-link active">Calculator</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+                <a href="compare.html" class="nav-link">Compare</a>
+                <a href="investments.html" class="nav-link">Investments</a>
+                 <a href="privacy.html" class="nav-link">Privacy</a>
+                 <a href="advisor.html" class="nav-link">Smart Advisor</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+                <button id="logout-btn" class="logout-btn" style="display: none;">Logout</button>
+            </div>
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="dashboard-header">
+            <h1>Smart Calculator</h1>
+            <p>Calculate amounts and add them directly to your income or expenses.</p>
+        </div>
+
+        <div class="calculator">
+            <div class="calculator-display">
+                <div class="calculator-input">0</div>
+                <div class="calculator-result"></div>
+            </div>
+            <div class="calculator-buttons">
+                <button class="calc-btn calc-special" data-value="C">C</button>
+                <button class="calc-btn calc-operator" data-value="÷">÷</button>
+                <button class="calc-btn calc-operator" data-value="×">×</button>
+                <button class="calc-btn calc-operator" data-value="-">-</button>
+                
+                <button class="calc-btn" data-value="7">7</button>
+                <button class="calc-btn" data-value="8">8</button>
+                <button class="calc-btn" data-value="9">9</button>
+                <button class="calc-btn calc-operator" data-value="+">+</button>
+                
+                <button class="calc-btn" data-value="4">4</button>
+                <button class="calc-btn" data-value="5">5</button>
+                <button class="calc-btn" data-value="6">6</button>
+                <button class="calc-btn calc-equals" data-value="=" rowspan="2">=</button>
+                
+                <button class="calc-btn" data-value="1">1</button>
+                <button class="calc-btn" data-value="2">2</button>
+                <button class="calc-btn" data-value="3">3</button>
+                
+                <button class="calc-btn" data-value="0" colspan="2">0</button>
+                <button class="calc-btn" data-value=".">.</button>
+            </div>
+        </div>
+
+        <div class="calculator-actions">
+            <button id="add-income" class="btn-primary">Add to Income</button>
+            <button id="add-expense" class="btn-secondary">Add to Expense</button>
+        </div>
+
+        <div class="quick-actions" style="margin-top: 2rem;">
+            <h3>Need More Tools?</h3>
+            <div class="action-buttons">
+                <a href="compare.html" class="action-btn">
+                    <span>⚖️</span>
+                    <p>Compare Prices</p>
+                </a>
+                <a href="analytics.html" class="action-btn">
+                    <span>📊</span>
+                    <p>View Analytics</p>
+                </a>
+                <a href="investments.html" class="action-btn">
+                    <span>📈</span>
+                    <p>Check Investments</p>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

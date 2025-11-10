@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinEdge+ | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>FinEdge+</h1>
+                <p>Welcome back! Please sign in to your account.</p>
+            </div>
+
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="remember-me">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary auth-btn">Sign In</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="signup.html" class="auth-link">Sign up here</a></p>
+            </div>
+
+            <div class="auth-divider">
+                <span>Or continue with</span>
+            </div>
+
+            <div class="social-auth">
+                <button class="social-btn google-btn">
+                    <span>🔍</span>
+                    Google
+                </button>
+                <button class="social-btn apple-btn">
+                    <span>🍎</span>
+                    Apple
+                </button>
+            </div>
+        </div>
+
+        <div class="auth-welcome">
+            <div class="welcome-content">
+                <h2>Take Control of Your Finances</h2>
+                <p>Track expenses, analyze spending patterns, and achieve your financial goals with FinEdge+.</p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <span>💰</span>
+                        <div>
+                            <h4>Expense Tracking</h4>
+                            <p>Monitor your daily expenses effortlessly</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span>📊</span>
+                        <div>
+                            <h4>Smart Analytics</h4>
+                            <p>Get insights into your spending habits</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span>🎯</span>
+                        <div>
+                            <h4>Financial Goals</h4>
+                            <p>Set and achieve your financial targets</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
